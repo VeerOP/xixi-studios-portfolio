@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { MEDIA_IMAGES } from '../../data/mediaManifest';
+import { assetUrl } from '../../utils/assetUrl';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import styles from './ImageTrail.module.css';
@@ -53,7 +54,7 @@ export const ImageTrail: React.FC<{ containerRef: React.RefObject<HTMLElement | 
       card.style.zIndex = String(++zCounter);
 
       const img = document.createElement('img');
-      img.src = asset.fallback;
+      img.src = assetUrl(asset.fallback);
       img.alt = '';
       img.decoding = 'async';
       img.style.width = '100%';

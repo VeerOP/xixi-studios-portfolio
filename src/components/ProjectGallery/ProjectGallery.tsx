@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, Project } from '../../data/projects';
 import { useStudio } from '../../hooks/useStudio';
+import { assetUrl } from '../../utils/assetUrl';
 import { ResponsiveImage } from '../ResponsiveImage';
 import { ProjectIndex } from '../ProjectIndex/ProjectIndex';
 import styles from './ProjectGallery.module.css';
@@ -44,7 +45,7 @@ const MediaFrame: React.FC<{
         <video
           ref={videoRef}
           className={`${styles.previewVideo} ${hovered ? styles.previewVisible : ''}`}
-          src={hovered ? previewVideo : undefined}
+          src={hovered ? assetUrl(previewVideo) : undefined}
           muted
           loop
           playsInline

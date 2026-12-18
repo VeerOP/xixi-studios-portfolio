@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BTS_FRAMES, ONE_SHOOT_OUTPUTS, PROCESS_STEPS } from '../../data/studio';
+import { assetUrl } from '../../utils/assetUrl';
 import { ResponsiveImage } from '../ResponsiveImage';
 import styles from './Studio.module.css';
 
@@ -49,8 +50,8 @@ export const Studio: React.FC = () => {
                 <video
                   key={currentSlice.id}
                   className={styles.stageMediaVideo}
-                  src={currentSlice.videoSrc}
-                  poster={currentSlice.posterSrc}
+                  src={assetUrl(currentSlice.videoSrc)}
+                  poster={currentSlice.posterSrc ? assetUrl(currentSlice.posterSrc) : undefined}
                   autoPlay
                   muted
                   loop

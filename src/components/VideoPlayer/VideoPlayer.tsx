@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { useStudio } from '../../hooks/useStudio';
+import { assetUrl } from '../../utils/assetUrl';
 import styles from './VideoPlayer.module.css';
 
 export const VideoPlayer: React.FC = () => {
@@ -97,8 +98,8 @@ export const VideoPlayer: React.FC = () => {
           <video
             ref={videoRef}
             className={styles.video}
-            src={activeReel.videoSrc}
-            poster={activeReel.posterSrc}
+            src={assetUrl(activeReel.videoSrc)}
+            poster={assetUrl(activeReel.posterSrc)}
             playsInline
             muted={muted}
             loop

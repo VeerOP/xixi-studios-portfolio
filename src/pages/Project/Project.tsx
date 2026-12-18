@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
 import { PROJECTS } from '../../data/projects';
 import { useStudio } from '../../hooks/useStudio';
+import { assetUrl } from '../../utils/assetUrl';
 import { ResponsiveImage } from '../../components/ResponsiveImage';
 import { ImageViewer } from '../../components/ImageViewer/ImageViewer';
 import { NotFound } from '../NotFound/NotFound';
@@ -118,8 +119,8 @@ export const ProjectPage: React.FC = () => {
             {project.fullVideo && playInline ? (
               <video
                 className={styles.videoEl}
-                src={project.fullVideo}
-                poster={project.videoPoster}
+                src={assetUrl(project.fullVideo)}
+                poster={project.videoPoster ? assetUrl(project.videoPoster) : undefined}
                 controls
                 autoPlay
                 playsInline

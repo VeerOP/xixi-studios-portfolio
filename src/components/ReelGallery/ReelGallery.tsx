@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 import { REELS } from '../../data/reels';
 import { useStudio } from '../../hooks/useStudio';
+import { assetUrl } from '../../utils/assetUrl';
 import styles from './ReelGallery.module.css';
 
 export const ReelGallery: React.FC = () => {
@@ -135,7 +136,7 @@ export const ReelGallery: React.FC = () => {
               >
                 <img
                   className={styles.posterImg}
-                  src={reel.posterSrc}
+                  src={assetUrl(reel.posterSrc)}
                   alt={`${reel.title} — ${reel.client}`}
                   loading="lazy"
                   decoding="async"
@@ -145,7 +146,7 @@ export const ReelGallery: React.FC = () => {
                     videoRefs.current[idx] = el;
                   }}
                   className={styles.previewVid}
-                  src={isActive ? reel.previewSrc : undefined}
+                  src={isActive ? assetUrl(reel.previewSrc) : undefined}
                   muted
                   loop
                   playsInline

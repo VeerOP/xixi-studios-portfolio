@@ -1,5 +1,6 @@
 import React from 'react';
 import { MEDIA_IMAGES } from '../data/mediaManifest';
+import { assetSrcSet, assetUrl } from '../utils/assetUrl';
 
 interface ResponsiveImageProps {
   id: string;
@@ -25,10 +26,10 @@ export const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
 
   return (
     <picture className={className} style={{ display: 'block', width: '100%', height: '100%' }}>
-      <source type="image/avif" srcSet={asset.avifSrcSet} sizes={sizes} />
-      <source type="image/webp" srcSet={asset.webpSrcSet} sizes={sizes} />
+      <source type="image/avif" srcSet={assetSrcSet(asset.avifSrcSet)} sizes={sizes} />
+      <source type="image/webp" srcSet={assetSrcSet(asset.webpSrcSet)} sizes={sizes} />
       <img
-        src={asset.fallback}
+        src={assetUrl(asset.fallback)}
         alt={alt}
         width={asset.width}
         height={asset.height}
