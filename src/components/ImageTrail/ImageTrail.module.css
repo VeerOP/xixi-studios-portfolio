@@ -1,0 +1,19 @@
+.trailLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.trailCard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(115px, 10vw, 155px);
+  aspect-ratio: 9 / 14;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 18px 40px rgba(22, 22, 22, 0.14);
+  will-change: transform, opacity;
+}

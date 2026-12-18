@@ -1,0 +1,37 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 180ms ease;
+  will-change: transform;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  transform: translate(-50%, -50%);
+  transition: width 220ms var(--ease-expo), height 220ms var(--ease-expo), border-radius 220ms var(--ease-expo), background-color 220ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge {
+  width: auto;
+  min-width: 54px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 0;
+  background-color: var(--ink);
+  color: var(--ink-light);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

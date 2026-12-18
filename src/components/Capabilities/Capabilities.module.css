@@ -1,0 +1,144 @@
+.section {
+  background-color: var(--bg-paper);
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.archiveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--ink);
+  padding: 0.7rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.archiveBtn:hover {
+  background: var(--ink);
+  color: var(--ink-light);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.list {
+  border-top: 1px solid var(--rule-light);
+}
+
+.item {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.itemBtn {
+  width: 100%;
+  text-align: left;
+  padding-block: 1.35rem;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  transition: padding-inline 260ms var(--ease-expo);
+}
+
+.itemBtn:hover,
+.itemActive .itemBtn {
+  padding-inline: 0.5rem;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.5vw, 2.15rem);
+  letter-spacing: -0.025em;
+  display: block;
+}
+
+.line {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.tag {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.mobilePreview {
+  margin-bottom: 1.25rem;
+  aspect-ratio: 4 / 5;
+  max-width: 280px;
+  overflow: hidden;
+  background: var(--bg-sand);
+}
+
+.desktopPreview {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem;
+  }
+
+  .tag {
+    display: inline-block;
+  }
+
+  .mobilePreview {
+    display: none;
+  }
+
+  .desktopPreview {
+    display: block;
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+  }
+
+  .previewFrame {
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 4 / 5;
+    margin-left: auto;
+    overflow: hidden;
+    background: var(--bg-sand);
+  }
+
+  .previewCap {
+    margin-top: 0.75rem;
+    text-align: right;
+    color: var(--ink-muted);
+  }
+}

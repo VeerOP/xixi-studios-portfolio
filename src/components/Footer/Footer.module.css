@@ -1,0 +1,91 @@
+.footer {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  padding-top: clamp(3rem, 7vw, 5.5rem);
+  padding-bottom: 2rem;
+  overflow: hidden;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.links a:hover,
+.links button:hover {
+  color: var(--accent);
+}
+
+.wordmarkStage {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  overflow: hidden;
+}
+
+.glyph {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 10.6vw, 9.8rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  color: var(--ink-light);
+  transition: transform 320ms var(--ease-expo), color 220ms ease;
+  display: inline-block;
+}
+
+.glyph:hover {
+  transform: translateY(-10px);
+  color: var(--accent);
+}
+
+.glyphX {
+  cursor: pointer;
+}
+
+.xThumb {
+  position: absolute;
+  left: 50%;
+  top: -12%;
+  width: clamp(90px, 10vw, 140px);
+  aspect-ratio: 4 / 5;
+  transform: translate(-50%, -85%) rotate(-4deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease, transform 300ms var(--ease-expo);
+  z-index: 10;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.glyphX:hover .xThumb {
+  opacity: 1;
+  transform: translate(-50%, -95%) rotate(2deg);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--ink-light-muted);
+}

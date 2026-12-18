@@ -1,0 +1,14 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background-color: var(--ink);
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 380ms var(--ease-dramatic);
+}
+
+.active {
+  transform: scaleY(1);
+}

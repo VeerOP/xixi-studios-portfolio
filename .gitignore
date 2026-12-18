@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+scripts/_raw_images/
+*.log
+*.tsbuildinfo

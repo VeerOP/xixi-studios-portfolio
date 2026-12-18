@@ -1,0 +1,121 @@
+.page {
+  padding-top: calc(var(--nav-h) + 1.5rem);
+  padding-bottom: 4rem;
+  background-color: var(--bg-paper);
+  min-height: 100svh;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule-light);
+  margin-bottom: 1.75rem;
+}
+
+.modeSwitch {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+}
+
+.modeBtn {
+  padding: 0.5rem 0.95rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.modeActive {
+  background: var(--ink);
+  color: var(--ink-light);
+}
+
+.canvasViewport {
+  position: relative;
+  width: 100%;
+  height: 72vh;
+  min-height: 460px;
+  overflow: hidden;
+  background-color: var(--bg-sand);
+  border: 1px solid var(--rule-light);
+  cursor: grab;
+  user-select: none;
+}
+
+.canvasViewport:active {
+  cursor: grabbing;
+}
+
+.canvasHint {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 20;
+  background: rgba(22, 22, 22, 0.85);
+  color: var(--ink-light);
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.canvasStage {
+  position: relative;
+  width: 1750px;
+  height: 1420px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.pinCard {
+  position: absolute;
+  text-align: left;
+  transition: transform 280ms var(--ease-expo);
+}
+
+.pinCard:hover {
+  z-index: 15;
+  transform: scale(1.04) !important;
+}
+
+.pinImgWrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(22, 22, 22, 0.14);
+}
+
+.pinLabel {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: block;
+}
+
+.gridFallback {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.gridCard {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.gridThumb {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bg-sand);
+}

@@ -1,0 +1,172 @@
+.page {
+  padding-top: calc(var(--nav-h) + 2rem);
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  background-color: var(--bg-paper);
+  min-height: 100svh;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.backLink:hover {
+  color: var(--accent);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.title {
+  margin: 0.5rem 0 1rem;
+}
+
+.metaTable {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule-light);
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--rule-light);
+  font-size: 0.92rem;
+}
+
+.metaKey {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.paletteRow {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.swatchBox {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--rule-light);
+}
+
+.enquireBtn {
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ink);
+  color: var(--ink-light);
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.enquireBtn:hover {
+  background: var(--accent);
+}
+
+.heroMedia {
+  width: 100%;
+  max-width: 410px;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+  background: var(--bg-dark);
+  overflow: hidden;
+  position: relative;
+}
+
+.heroMedia45 {
+  aspect-ratio: 4 / 5;
+}
+
+.videoEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallerySection {
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.galleryBtn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.galleryFrame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--bg-sand);
+}
+
+.galleryCap {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.nextProject {
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.nextLink:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 6fr 6fr;
+    align-items: start;
+    gap: 3.5rem;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
