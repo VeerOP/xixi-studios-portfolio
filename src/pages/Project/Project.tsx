@@ -78,6 +78,22 @@ export const ProjectPage: React.FC = () => {
               )}
             </div>
 
+            {project.metrics && (
+              <div className={styles.metricsRow} aria-label="Verified reach metrics">
+                {project.metrics.map((m, mIdx) => (
+                  <div key={m.label}>
+                    <span
+                      className={styles.metricValue}
+                      style={mIdx === project.metrics!.length - 1 ? { color: 'var(--accent)' } : undefined}
+                    >
+                      {m.value}
+                    </span>
+                    <span className={styles.metricLabel}>{m.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
             {project.palette && (
               <div className={styles.paletteRow} aria-label="Project colour system">
                 {project.palette.map((sw) => (

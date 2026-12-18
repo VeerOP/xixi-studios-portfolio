@@ -33,6 +33,7 @@ export interface Project {
   gallery: ProjectImage[];
   btsNote?: string;
   palette?: { name: string; hex: string }[];
+  metrics?: { value: string; label: string }[];
 }
 
 export const PROJECTS: Project[] = [
@@ -204,16 +205,22 @@ export const PROJECTS: Project[] = [
     category: 'Fashion · Founder Series',
     year: '2026',
     services: ['Founder Storytelling', 'Rapid-Fire Editing', 'Cutout Graphics'],
-    summary: 'Rapid-fire founder storytelling paired with floating outfit cutouts.',
+    summary: 'Founder-led storytelling and rapid-fire reels generating 41.1K+ organic views.',
     layout: 'founder-cutouts',
-    coverImage: 'rashi-01',
-    secondaryImage: 'rashi-04',
+    coverImage: 'rashi-views-23k',
+    secondaryImage: 'rashi-views-17k',
     previewVideo: '/media/previews/rashi-preview.mp4',
     fullVideo: '/media/videos/rashi.mp4',
     videoPoster: '/media/posters/rashi.webp',
+    metrics: [
+      { value: '23.5K', label: 'Naming Story Views' },
+      { value: '17.6K', label: 'Gup Shup Views' },
+      { value: '41.1K+', label: 'Combined Organic Reach' },
+    ],
     gallery: [
+      { id: 'rashi-views-23k', caption: '23.5K verified views — Naming story founder reel', alt: 'Rashi naming story reel showing 23.5K Instagram views' },
+      { id: 'rashi-views-17k', caption: '17.6K verified views — Gup Shup pastel collection reel', alt: 'Rashi Gup Shup reel showing 17.6K Instagram views' },
       { id: 'rashi-01', caption: 'Hi Rashi — Mirror opening hook', alt: 'Rashi in pink striped co-ord looking into an organic framed mirror' },
-      { id: 'rashi-02', caption: '50 Sec of You? — Rapid-fire pace', alt: 'Dynamic laughing frame from 50-second rapid-fire reel' },
       { id: 'rashi-03', caption: 'Floating layered jewellery styling cutouts', alt: 'Rashi speaking on mic flanked by layered gold necklace cutout graphics' },
       { id: 'rashi-04', caption: 'The Rosé pants & dress cutout reveal', alt: 'Rashi flanked by floating pastel trouser and mint dress cutouts' },
     ],

@@ -70,6 +70,18 @@ const ProjectHeader: React.FC<{ project: Project }> = ({ project }) => (
       </div>
     </div>
     <p className={`${styles.summary} t-body`}>{project.summary}</p>
+    {project.metrics && (
+      <div className={styles.metricsStrip} aria-label="Verified reach metrics">
+        {project.metrics.map((m, idx) => (
+          <div key={m.label} className={styles.metricItem}>
+            <span className={`${styles.metricVal} ${idx === project.metrics!.length - 1 ? styles.metricHighlight : ''}`}>
+              {m.value}
+            </span>
+            <span className={styles.metricLbl}>{m.label}</span>
+          </div>
+        ))}
+      </div>
+    )}
   </>
 );
 
@@ -245,8 +257,8 @@ export const ProjectGallery: React.FC = () => {
                 <Link to={`/work/${p8.slug}`} {...linkProps}>
                   <ProjectHeader project={p8} />
                   <div className={styles.duoSubGrid}>
-                    <MediaFrame imageId="rashi-01" alt={p8.gallery[0].alt} previewVideo={p8.previewVideo} />
-                    <MediaFrame imageId="rashi-04" alt={p8.gallery[3].alt} />
+                    <MediaFrame imageId="rashi-views-23k" alt={p8.gallery[0].alt} />
+                    <MediaFrame imageId="rashi-views-17k" alt={p8.gallery[1].alt} previewVideo={p8.previewVideo} />
                   </div>
                   <span className={styles.exploreCue}>
                     Open Case <ArrowUpRight size={14} aria-hidden="true" />

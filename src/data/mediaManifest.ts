@@ -329,5 +329,19 @@ export const MEDIA_IMAGES: Record<string, ImageAsset> = {
     "avifSrcSet": "/media/images/surge-05-480.avif 480w, /media/images/surge-05-960.avif 960w",
     "webpSrcSet": "/media/images/surge-05-480.webp 480w, /media/images/surge-05-960.webp 960w",
     "fallback": "/media/images/surge-05.jpg"
+  },
+  "rashi-views-23k": {
+    "width": 394,
+    "height": 700,
+    "avifSrcSet": "/media/images/rashi-views-23k-394.avif 394w",
+    "webpSrcSet": "/media/images/rashi-views-23k-394.webp 394w",
+    "fallback": "/media/images/rashi-views-23k.jpg"
+  },
+  "rashi-views-17k": {
+    "width": 392,
+    "height": 683,
+    "avifSrcSet": "/media/images/rashi-views-17k-392.avif 392w",
+    "webpSrcSet": "/media/images/rashi-views-17k-392.webp 392w",
+    "fallback": "/media/images/rashi-views-17k.jpg"
   }
 };
