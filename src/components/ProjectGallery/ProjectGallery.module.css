@@ -154,6 +154,7 @@
 
 .frame {
   position: relative;
+  width: 100%;
   overflow: hidden;
   background-color: var(--bg-sand);
 }
@@ -196,6 +197,7 @@
 @media (min-width: 768px) {
   .layoutSequence {
     grid-template-columns: repeat(4, 1fr);
+    align-items: start;
     gap: 1rem;
   }
 
@@ -208,23 +210,43 @@
   .duoSubGrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    align-items: start;
     gap: 1rem;
   }
 
   .layoutStoryProduct {
     grid-template-columns: 5fr 4fr 3fr;
-    align-items: stretch;
+    align-items: start;
     gap: 1.25rem;
   }
 
+  .layoutStoryProduct > :nth-child(2) {
+    margin-top: 2.25rem;
+  }
+
+  .layoutStoryProduct > :nth-child(3) {
+    margin-top: 1.1rem;
+  }
+
   .layoutCarousel {
-    grid-template-columns: 5fr 7fr;
-    gap: 1.25rem;
-    align-items: stretch;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    align-items: start;
   }
 
   .diptych {
     grid-template-columns: 1fr 1fr;
+    align-items: stretch;
     gap: 2.5rem;
+  }
+
+  .diptych .projectLink {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .diptych .duoSubGrid {
+    margin-top: auto;
   }
 }

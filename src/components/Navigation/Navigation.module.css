@@ -7,9 +7,7 @@
   z-index: 500;
   display: flex;
   align-items: center;
-  background-color: rgba(245, 243, 237, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--bg-paper);
   border-bottom: 1px solid var(--rule-light);
 }
 

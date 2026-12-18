@@ -204,7 +204,7 @@ export const PROJECTS: Project[] = [
     category: 'Fashion · Founder Series',
     year: '2026',
     services: ['Founder Storytelling', 'Rapid-Fire Editing', 'Cutout Graphics'],
-    summary: 'Rapid-fire founder storytelling paired with floating outfit and jewellery cutouts.',
+    summary: 'Rapid-fire founder storytelling paired with floating outfit cutouts.',
     layout: 'founder-cutouts',
     coverImage: 'rashi-01',
     secondaryImage: 'rashi-04',
