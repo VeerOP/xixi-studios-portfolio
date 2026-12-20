@@ -1,7 +1,8 @@
 .section {
+  position: relative;
   background-color: var(--bg-dark);
   color: var(--ink-light);
-  padding-block: clamp(4rem, 9vw, 7rem);
+  padding-block: clamp(3.75rem, 8vw, 6.5rem);
   overflow: hidden;
 }
 
@@ -10,21 +11,59 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 1.5rem;
-  margin-bottom: clamp(2.2rem, 5vw, 3.5rem);
-  padding-bottom: 1.5rem;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+  padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--rule-dark);
 }
 
 .controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
 }
 
+.modeSwitch {
+  display: inline-flex;
+  border: 1px solid var(--rule-dark);
+}
+
+.modeBtn {
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  transition: background-color var(--t-micro) ease, color var(--t-micro) ease;
+}
+
+.modeBtnActive {
+  background-color: var(--ink-light);
+  color: var(--bg-dark);
+}
+
+.navGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.counter {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink-light-muted);
+  margin-right: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .navBtn {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border: 1px solid var(--rule-dark);
   display: inline-flex;
   align-items: center;
@@ -38,6 +77,450 @@
   border-color: var(--accent);
 }
 
+/* ===========================
+   3D SPATIAL ARC STAGE
+   =========================== */
+.stageOuter {
+  position: relative;
+  width: 100%;
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+/* Kai Marlow inspired background depth wordmark */
+.ghostBackdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ghostWords {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(5.5rem, 17vw, 15.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(245, 243, 237, 0.048);
+  transition: transform 680ms var(--ease-expo);
+  will-change: transform;
+}
+
+.stage3d {
+  --spread: 146px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(390px, 54vh, 520px);
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+  cursor: grab;
+}
+
+.stage3d:active {
+  cursor: grabbing;
+}
+
+@media (min-width: 640px) {
+  .stage3d {
+    --spread: clamp(205px, 21.5vw, 315px);
+    height: clamp(440px, 58vh, 545px);
+  }
+}
+
+.arcCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(210px, 56vw, 290px);
+  aspect-ratio: 9 / 16;
+  transform: translate3d(calc(-50% + var(--arc-x, 0px)), -50%, var(--arc-z, 0px))
+    rotateY(var(--arc-ry, 0deg)) scale(var(--arc-scale, 1));
+  opacity: var(--arc-opacity, 1);
+  z-index: var(--arc-zidx, 1);
+  transition:
+    transform 620ms var(--ease-expo),
+    opacity 460ms ease,
+    filter 460ms ease;
+  will-change: transform, opacity;
+  filter: brightness(var(--arc-bright, 1));
+}
+
+.arcCardDragging {
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+
+@media (min-width: 640px) {
+  .arcCard {
+    width: clamp(230px, 21vw, 292px);
+  }
+}
+
+.arcCardHidden {
+  pointer-events: none;
+}
+
+.arcFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #20201f;
+  overflow: hidden;
+  border: 1px solid rgba(245, 243, 237, 0.14);
+  transition:
+    transform 150ms ease-out,
+    border-color 280ms ease,
+    box-shadow 420ms ease;
+}
+
+.arcCardActive .arcFrame {
+  border-color: rgba(245, 243, 237, 0.42);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
+}
+
+.arcCard:not(.arcCardActive):hover .arcFrame {
+  border-color: rgba(245, 243, 237, 0.34);
+}
+
+.frameHit {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+.posterImg,
+.previewVid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewVid {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.previewVidVisible {
+  opacity: 1;
+}
+
+/* Registration bracket accents on the centered active reel */
+.regTopLeft,
+.regBottomRight {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.regTopLeft {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+
+.regBottomRight {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+
+.arcCardActive .regTopLeft,
+.arcCardActive .regBottomRight {
+  opacity: 1;
+}
+
+.cardTopHud {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hudChip {
+  padding: 0.25rem 0.45rem;
+  background: rgba(18, 18, 17, 0.78);
+  border: 1px solid rgba(245, 243, 237, 0.16);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.hudActions {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 0.8rem;
+  right: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 240ms ease, transform 280ms var(--ease-expo);
+  pointer-events: none;
+}
+
+.arcCardActive .hudActions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.stageSoundBtn,
+.stagePlayBtn {
+  height: 36px;
+  background: rgba(18, 18, 17, 0.86);
+  border: 1px solid rgba(245, 243, 237, 0.24);
+  color: var(--ink-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.stageSoundBtn {
+  width: 36px;
+}
+
+.stagePlayBtn {
+  padding-inline: 0.75rem;
+}
+
+.stageSoundBtn:hover,
+.stagePlayBtn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===========================
+   ACTIVE TELEMETRY + THUMB RAIL
+   =========================== */
+.telemetryWrap {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(1rem, 2.5vw, 1.8rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.telemetryRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.telemetryInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.telemetryMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+.telemetryReach {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.telemetryTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink-light);
+}
+
+.telemetryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.openStageBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--accent);
+  color: var(--ink-light);
+  padding: 0.72rem 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: background-color var(--t-micro) ease, color var(--t-micro) ease;
+}
+
+.openStageBtn:hover {
+  background-color: var(--ink-light);
+  color: var(--bg-dark);
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--rule-dark);
+  padding: 0.72rem 1.05rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  transition: border-color var(--t-micro) ease, color var(--t-micro) ease;
+}
+
+.caseLink:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Thumbnail index rail */
+.thumbRail {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.thumbItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(245, 243, 237, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+  text-align: left;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.thumbItem:hover {
+  border-color: rgba(245, 243, 237, 0.34);
+}
+
+.thumbItemActive {
+  border-color: var(--accent);
+  background: rgba(255, 64, 38, 0.12);
+}
+
+.thumbImg {
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #242423;
+}
+
+.thumbMeta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.thumbNum {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-align: center;
+}
+
+.thumbClient {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .thumbRail {
+    gap: 0.65rem;
+  }
+
+  .thumbItem {
+    flex-direction: row;
+    gap: 0.55rem;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .thumbImg {
+    width: 28px;
+    height: 44px;
+    aspect-ratio: auto;
+  }
+
+  .thumbNum {
+    text-align: left;
+    font-size: 0.62rem;
+  }
+
+  .thumbClient {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--ink-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ===========================
+   FILMSTRIP VIEW (SECONDARY)
+   =========================== */
 .track {
   display: flex;
   gap: clamp(1rem, 2.2vw, 1.85rem);
@@ -77,20 +560,6 @@
   aspect-ratio: 9 / 16;
   overflow: hidden;
   background-color: #222;
-}
-
-.posterImg,
-.previewVid {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.previewVid {
-  opacity: 0;
-  transition: opacity 280ms ease;
 }
 
 .cardActive .previewVid,
@@ -134,4 +603,12 @@
 .cardSub {
   color: var(--ink-light-muted);
   font-size: 0.82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcCard,
+  .ghostWords,
+  .arcFrame {
+    transition: none;
+  }
 }

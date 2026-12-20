@@ -10,6 +10,7 @@ export interface ReelItem {
   previewSrc: string;
   posterSrc: string;
   projectSlug?: string;
+  reachHighlight?: string;
 }
 
 export const REELS: ReelItem[] = [
@@ -115,5 +116,6 @@ export const REELS: ReelItem[] = [
     previewSrc: '/media/previews/rashi-preview.mp4',
     posterSrc: '/media/posters/rashi.webp',
     projectSlug: 'rashi',
+    reachHighlight: '41.1K+ Series Views · 23.5K & 17.6K Reels',
   },
 ];

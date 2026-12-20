@@ -83,6 +83,8 @@ export const Hero: React.FC = () => {
   };
 
   const currentMobile = MOBILE_DECK[deckIdx];
+  const peek1Mobile = MOBILE_DECK[(deckIdx + 1) % MOBILE_DECK.length];
+  const peek2Mobile = MOBILE_DECK[(deckIdx + 2) % MOBILE_DECK.length];
 
   return (
     <section ref={heroRef} className={styles.hero} aria-label="XIXI Studios Hero">
@@ -127,21 +129,29 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Mobile Touch-Interactive Print Stack */}
+          {/* Mobile Touch-Interactive Fanned Print Stack */}
           <div className={styles.mobileStack}>
-            <button
-              type="button"
-              className={styles.stackCardBtn}
-              onClick={() => setDeckIdx((i) => (i + 1) % MOBILE_DECK.length)}
-              aria-label={`Cycle studio work preview (${deckIdx + 1} of ${MOBILE_DECK.length})`}
-            >
-              <ResponsiveImage
-                id={currentMobile.id}
-                alt={currentMobile.label}
-                priority
-                sizes="90vw"
-              />
-            </button>
+            <div className={styles.stackFan}>
+              <div className={`${styles.stackCard} ${styles.stackCardPeek2}`} aria-hidden="true">
+                <ResponsiveImage id={peek2Mobile.id} alt="" sizes="80vw" />
+              </div>
+              <div className={`${styles.stackCard} ${styles.stackCardPeek1}`} aria-hidden="true">
+                <ResponsiveImage id={peek1Mobile.id} alt="" sizes="80vw" />
+              </div>
+              <button
+                type="button"
+                className={`${styles.stackCard} ${styles.stackCardFront}`}
+                onClick={() => setDeckIdx((i) => (i + 1) % MOBILE_DECK.length)}
+                aria-label={`Cycle studio work preview (${deckIdx + 1} of ${MOBILE_DECK.length})`}
+              >
+                <ResponsiveImage
+                  id={currentMobile.id}
+                  alt={currentMobile.label}
+                  priority
+                  sizes="90vw"
+                />
+              </button>
+            </div>
             <div className={styles.stackCaption}>
               <span>{currentMobile.label}</span>
               <span>Tap · {deckIdx + 1}/{MOBILE_DECK.length}</span>
